@@ -1,5 +1,6 @@
 import allure
 
+from src.data.api_information import ORDER_MISSING_INGREDIENTS
 from src.data.test_data import VALID_INGREDIENTS, INVALID_INGREDIENT
 
 
@@ -55,6 +56,7 @@ class TestOrderCreate:
 
         assert response.status_code == 400
         assert response.json()["success"] is False
+        assert response.json()["message"] == ORDER_MISSING_INGREDIENTS
 
     @allure.title("Создание заказа без авторизации и без ингредиентов")
     @allure.description(
@@ -67,6 +69,7 @@ class TestOrderCreate:
 
         assert response.status_code == 400
         assert response.json()["success"] is False
+        assert response.json()["message"] == ORDER_MISSING_INGREDIENTS
 
     @allure.title("Создание заказа с неверным хешем ингредиента")
     @allure.description(

@@ -1,8 +1,9 @@
 import requests
 
+from src.data.api_information import BASE_URL
+
 
 class OrderAPI:
-    BASE_URL = "https://stellarburgers.education-services.ru"
 
     def create_order(self, ingredients=None, token=None):
         headers = {}
@@ -16,7 +17,7 @@ class OrderAPI:
             payload["ingredients"] = ingredients
 
         return requests.post(
-            f"{self.BASE_URL}/api/orders",
+            f"{BASE_URL}/api/orders",
             json=payload,
             headers=headers
         )

@@ -1,23 +1,24 @@
 import requests
 
+from src.data.api_information import BASE_URL
+
 
 class UserAPI:
-    BASE_URL = "https://stellarburgers.education-services.ru"
 
     def create_user(self, payload):
         return requests.post(
-            f"{self.BASE_URL}/api/auth/register",
+            f"{BASE_URL}/api/auth/register",
             json=payload
         )
 
     def login_user(self, payload):
         return requests.post(
-            f"{self.BASE_URL}/api/auth/login",
+            f"{BASE_URL}/api/auth/login",
             json=payload
         )
 
     def delete_user(self, token):
         return requests.delete(
-            f"{self.BASE_URL}/api/auth/user",
+            f"{BASE_URL}/api/auth/user",
             headers={"Authorization": token}
         )
